@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="css/ask2.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+<header>
+    <h1>Admin Login</h1>
+</header>
+
+<main>
+    <form id="adminLoginForm" onsubmit="adminLoginPOST(); return false;">
+        <label for="adminUsername">Admin Username:</label>
+        <input type="text" id="adminUsername" name="adminUsername" placeholder="Enter admin username" required>
+        <label for="adminPassword">Admin Password:</label>
+        <input type="password" id="adminPassword" name="adminPassword" placeholder="Enter admin password" required>
+        <input type="submit" class="button" value="Login">
+    </form>
+    <p><button class="button" onclick="window.location.href='index.html'">Back to User Login</button></p>
+</main>
+
+<footer>
+    <p>&copy; 2024 E-199 System. All rights reserved.</p>
+</footer>
+
+<script>
+    function adminLoginPOST() {
+        var xhr = new XMLHttpRequest();
+        xhr.onload = function () {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                // Redirect to admin dashboard
+                window.location.href = "admin.html";
+            } else if (xhr.status === 403) {
+                alert("Invalid Admin Username or Password");
+            } else {
+                alert("An error occurred. Please try again.");
+            }
+        };
+
+        var data = $('#adminLoginForm').serialize();
+        xhr.open('POST', 'AdminLogin'); // Call the AdminLogin servlet
+        xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+        xhr.send(data);
+    }
+</script>
+</body>
+</html>
