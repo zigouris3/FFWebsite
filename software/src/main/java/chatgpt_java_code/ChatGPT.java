@@ -21,7 +21,7 @@ import org.codehaus.jettison.json.JSONObject;
  */
 public class ChatGPT {
     
-    public String key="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"; // PUT YOUR KEY
+    public String key="sA"; // PUT YOUR KEY
     
     
     
