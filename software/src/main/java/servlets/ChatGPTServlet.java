@@ -27,7 +27,7 @@ public class ChatGPTServlet extends HttpServlet {
         try {
             // Initialize ChatGPT with your API key
             ChatGPT chatGPT = new ChatGPT();
-            chatGPT.key = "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"; // Replace with your actual API key
+            chatGPT.key = "sGA"; // Replace with your actual API key
 
             // Get the response from ChatGPT
             String chatGPTResponse = chatGPT.getChatGPTResponse(userQuestion, "turbo");
@@ -58,7 +58,7 @@ public class ChatGPTServlet extends HttpServlet {
 
         try {
             ChatGPT chatGPT = new ChatGPT();
-            chatGPT.key = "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"; // Replace with your actual API key
+            chatGPT.key = "0QmGOYYA"; // Replace with your actual API key
             String chatGPTResponse = chatGPT.getChatGPTResponse(userQuestion, "turbo");
 
             String escapedResponse = chatGPTResponse.replace("\"", "\\\"");
